@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mediate College — Apply Now</title>
+  <style>
+    :root{
+      --maroon:#6b0f1a;
+      --maroon-2:#8b1622;
+      --lightbrown:#e9dcc4;
+      --cream:#fff7ea;
+      --ink:#1f1f1f;
+      --muted:#5a5a5a;
+      --card:#ffffff;
+      --border: rgba(107,15,26,.18);
+      --shadow: 0 18px 40px rgba(0,0,0,.12);
+      --focus: rgba(107,15,26,.28);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 20% 0%, rgba(233,220,196,.85), transparent 60%),
+        radial-gradient(900px 500px at 80% 15%, rgba(107,15,26,.12), transparent 55%),
+        linear-gradient(180deg, var(--cream), #fff);
+      min-height:100vh;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:24px 12px 48px;
+    }
+
+    .wrap{
+      width:min(1100px, 100%);
+      display:grid;
+      gap:18px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 16px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.72);
+      backdrop-filter: blur(6px);
+      border-radius:16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.06);
+    }
+
+    .brand{
+      display:flex; align-items:center; gap:12px;
+    }
+    .brand img.logo{
+      width:54px; height:54px; object-fit:contain;
+      background: #fff;
+      border-radius:12px;
+      padding:6px;
+      border:1px solid rgba(107,15,26,.22);
+    }
+    .brand .name{
+      display:flex; flex-direction:column;
+      line-height:1.05;
+    }
+    .brand .name strong{
+      font-size:16px;
+      letter-spacing:.2px;
+    }
+    .brand .name span{
+      font-size:12.5px;
+      color: var(--muted);
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:16px;
+    }
+    @media (max-width: 860px){
+      .hero{ grid-template-columns: 1fr; }
+    }
+
+    .panel{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.76);
+      backdrop-filter: blur(8px);
+      border-radius:18px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .panel .content{
+      padding:22px;
+    }
+    .panel h1{
+      margin:0 0 8px;
+      font-size:26px;
+      color: var(--maroon);
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:0 0 18px;
+      color: var(--muted);
+      font-size:14.5px;
+      line-height:1.45;
+    }
+
+    .sideImg{
+      position:relative;
+      min-height: 260px;
+      background: linear-gradient(145deg, rgba(107,15,26,.12), rgba(233,220,196,.45));
+      border-left: 1px solid var(--border);
+    }
+    @media (max-width: 860px){
+      .sideImg{
+        border-left:none;
+        border-top: 1px solid var(--border);
+        min-height: 200px;
+      }
+    }
+
+    .sideImg img{
+      position:absolute; inset:0;
+      width:100%; height:100%;
+      object-fit: cover;
+      opacity:.92;
+      filter: saturate(1.05) contrast(1.02);
+    }
+    .sideImg .overlay{
+      position:absolute; inset:0;
+      background: linear-gradient(90deg, rgba(107,15,26,.62), rgba(107,15,26,.10));
+      mix-blend-mode:multiply;
+    }
+    .sideImg .badge{
+      position:absolute;
+      left:16px; top:16px;
+      background: rgba(233,220,196,.95);
+      border:1px solid rgba(255,255,255,.55);
+      padding:10px 12px;
+      border-radius:14px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.18);
+      max-width: 78%;
+    }
+    .sideImg .badge b{
+      color: var(--maroon);
+      font-size:13px;
+      display:block;
+      margin-bottom:4px;
+    }
+    .sideImg .badge small{
+      color: rgba(31,31,31,.85);
+      font-size:12px;
+      line-height:1.35;
+      display:block;
+    }
+
+    /* Form styling */
+    .formCard{
+      padding:18px;
+    }
+    .sectionHead{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      margin-bottom:14px;
+    }
+    .sectionHead h2{
+      margin:0;
+      font-size:16px;
+      color: var(--maroon);
+      letter-spacing:.2px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      background: rgba(233,220,196,.55);
+      border: 1px solid rgba(107,15,26,.18);
+      color: var(--maroon);
+      font-size:12.5px;
+      white-space:nowrap;
+    }
+
+    form{
+      display:grid;
+      gap:14px;
+    }
+
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 720px){
+      .grid2{ grid-template-columns:1fr; }
+    }
+
+    label{
+      font-size:12.8px;
+      color: rgba(31,31,31,.86);
+      display:block;
+      margin:0 0 6px;
+      font-weight:600;
+    }
+    .req{
+      color: var(--maroon);
+      margin-left:6px;
+      font-weight:800;
+    }
+
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid rgba(107,15,26,.22);
+      background: rgba(255,255,255,.9);
+      outline:none;
+      font-size:14px;
+      color: var(--ink);
+      transition: box-shadow .15s ease, border-color .15s ease, transform .05s ease;
+    }
+    textarea{ min-height:110px; resize: vertical; }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(107,15,26,.55);
+      box-shadow: 0 0 0 4px var(--focus);
+    }
+
+    .actions{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:4px;
+    }
+
+    .btn{
+      border:0;
+      border-radius:14px;
+      padding:12px 16px;
+      cursor:pointer;
+      font-weight:800;
+      letter-spacing:.2px;
+      font-size:14.5px;
+      background: linear-gradient(180deg, var(--maroon-2), var(--maroon));
+      color:white;
+      box-shadow: 0 14px 30px rgba(107,15,26,.25);
+      transition: transform .08s ease, filter .12s ease;
+    }
+    .btn:hover{ filter: brightness(1.04); }
+    .btn:active{ transform: translateY(1px); }
+
+    .secondary{
+      background: rgba(233,220,196,.6);
+      color: var(--maroon);
+      border:1px solid rgba(107,15,26,.25);
+      box-shadow:none;
+      font-weight:900;
+    }
+
+    .finePrint{
+      color: var(--muted);
+      font-size:12.5px;
+      line-height:1.45;
+      max-width: 560px;
+    }
+
+    /* Simple modal */
+    .modalBackdrop{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.45);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      z-index:50;
+    }
+    .modal{
+      width:min(560px, 100%);
+      background: #fff;
+      border-radius:18px;
+      border: 1px solid rgba(255,255,255,.35);
+      box-shadow: 0 30px 80px rgba(0,0,0,.35);
+      overflow:hidden;
+    }
+    .modalHead{
+      padding:14px 16px;
+      background: linear-gradient(180deg, rgba(107,15,26,.12), rgba(233,220,196,.38));
+      border-bottom:1px solid rgba(107,15,26,.16);
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .modalHead b{
+      color: var(--maroon);
+      font-size:14.5px;
+    }
+    .xbtn{
+      border:1px solid rgba(107,15,26,.25);
+      background: rgba(233,220,196,.55);
+      color: var(--maroon);
+      border-radius:12px;
+      padding:8px 10px;
+      cursor:pointer;
+      font-weight:900;
+    }
+    .modalBody{
+      padding:16px;
+      color: var(--ink);
+      font-size:14px;
+      line-height:1.5;
+    }
+    .modalBody .ok{
+      margin-top:14px;
+      display:flex;
+      justify-content:flex-end;
+    }
+    .modalBody .ok .btn{ padding:10px 14px; border-radius:12px; }
+    .hidden{ display:none; }
+
+    /* Upload placeholder (kept hidden in this minimal version) */
+    .uploadsNote{
+      border: 1px dashed rgba(107,15,26,.25);
+      background: rgba(233,220,196,.28);
+      padding:12px 12px;
+      border-radius:14px;
+      color: rgba(31,31,31,.9);
+      font-size:13px;
+      line-height:1.45;
+    }
+
+    .progressRow{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin:4px 0 0;
+    }
+    .step{
+      display:flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(107,15,26,.18);
+      background: rgba(255,255,255,.6);
+    }
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: rgba(107,15,26,.28);
+      border:2px solid rgba(107,15,26,.35);
+    }
+    .step.active .dot{
+      background: var(--maroon);
+      border-color: var(--maroon);
+    }
+    .step b{ font-size:12.5px; color: var(--maroon); }
+    .step span{ font-size:12.2px; color: var(--muted); }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header class="topbar" role="banner" aria-label="Mediate College Header">
+      <div class="brand">
+        <img class="logo" src="images/logo.png" alt="Mediate College Logo" />
+        <div class="name">
+          <strong>Mediate College</strong>
+          <span>Apply Now — Enrollment Applications</span>
+        </div>
+      </div>
+
+      <div class="pill" title="Contact Email">
+        ✉️ <span><b>Info@mediatecollege.co.zw</b></span>
+      </div>
+    </header>
+
+    <section class="hero" aria-label="Apply Now Hero">
+      <div class="panel">
+        <div class="content">
+          <h1>Apply Now</h1>
+          <p class="sub">
+            Fill in the basic details below. When you submit, your application will be sent to
+            <b>Info@mediatecollege.co.zw</b>. Later upgrades can include file uploads, online payments, and database storage.
+          </p>
+
+          <div class="progressRow" aria-label="Form readiness">
+            <div class="step active">
+              <div class="dot"></div>
+              <div>
+                <b>Stage 1</b><br/>
+                <span>Basic application form</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="dot"></div>
+              <div>
+                <b>Next</b><br/>
+                <span>Uploads + payments</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="formCard">
+          <div class="sectionHead">
+            <h2>Basic Application</h2>
+            <div class="pill">Maroon • White • Lightbrown</div>
+          </div>
+
+          <!--
+            NOTE:
+            - To truly "send direct to Info@mediatecollege.co.zw" from a front-end-only page,
+              you need a backend endpoint (recommended). This template uses a safe approach:
+              it opens the user's email client with a pre-filled message (mailto:).
+              If you provide a server endpoint later, I can modify this to POST the form data.
+          -->
+          <form id="applyForm" autocomplete="on">
+            <div class="grid2">
+              <div>
+                <label for="studentName">Student Name <span class="req">*</span></label>
+                <input id="studentName" name="studentName" type="text" placeholder="e.g., Tawanda Moyo" required />
+              </div>
+
+              <div>
+                <label for="parentName">Parent/Guardian Name <span class="req">*</span></label>
+                <input id="parentName" name="parentName" type="text" placeholder="e.g., Sarah Moyo" required />
+              </div>
+            </div>
+
+            <div class="grid2">
+              <div>
+                <label for="phone">Phone Number <span class="req">*</span></label>
+                <input id="phone" name="phone" type="tel" placeholder="e.g., +263 7X XXX XXX" required />
+              </div>
+
+              <div>
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input id="email" name="email" type="email" placeholder="e.g., parent@email.com" required />
+              </div>
+            </div>
+
+            <div class="grid2">
+              <div>
+                <label for="grade">Grade Applying For <span class="req">*</span></label>
+                <select id="grade" name="grade" required>
+                  <option value="" selected disabled>Select grade</option>
+                  <option>Form 1</option>
+                  <option>Form 2</option>
+                  <option>Form 3</option>
+                  <option>Form 4</option>
+                  <option>Lower Primary</option>
+                  <option>Upper Primary</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="message">Message <span class="req">*</span></label>
+                <input id="message" name="message" type="text" placeholder="e.g., Application for 2026 intake" required />
+              </div>
+            </div>
+
+            <div class="uploadsNote" aria-label="Uploads note">
+              <b>Coming soon:</b> file uploads (Birth Certificate, Previous Reports, Passport Photo, Transfer Letter, Parent/Guardian ID copies),
+              plus payment and full medical/academic sections.
+            </div>
+
+            <div class="actions">
+              <button class="btn" type="submit">Submit Application</button>
+              <button class="btn secondary" type="button" id="prefillBtn" title="Demo fill">Fill Example</button>
+              <div class="finePrint">
+                By submitting, you agree that the information you provide is accurate to the best of your knowledge.
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <aside class="panel sideImg" aria-label="Mediate College Image">
+        <img src="images/mediate%20(31).jpeg" alt="Mediate College campus" />
+        <div class="overlay" aria-hidden="true"></div>
+        <div class="badge">
+          <b>Welcome to Mediate College</b>
+          <small>Start with a quick application today. Our admissions team will contact you next.</small>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <!-- Modal -->
+  <div class="modalBackdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modalHead">
+        <b id="modalTitle">Ready to Submit</b>
+        <button class="xbtn" id="modalClose" type="button">Close</button>
+      </div>
+      <div class="modalBody">
+        <div id="modalText"></div>
+        <div class="ok">
+          <button class="btn" id="modalOk" type="button">Open Email</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const applyForm = document.getElementById('applyForm');
+    const prefBtn = document.getElementById('prefillBtn');
+
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalClose = document.getElementById('modalClose');
+    const modalOk = document.getElementById('modalOk');
+    const modalText = document.getElementById('modalText');
+
+    const TO_EMAIL = "Info@mediatecollege.co.zw";
+
+    function escapeForMailto(str){
+      return encodeURIComponent(String(str ?? "").trim());
+    }
+
+    function showModal(message){
+      modalText.textContent = message;
+      modalBackdrop.style.display = 'flex';
+    }
+
+    function hideModal(){
+      modalBackdrop.style.display = 'none';
+    }
+
+    modalClose.addEventListener('click', hideModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if(e.target === modalBackdrop) hideModal();
+    });
+
+    prefBtn.addEventListener('click', () => {
+      document.getElementById('studentName').value = "Tawanda Moyo";
+      document.getElementById('parentName').value = "Sarah Moyo";
+      document.getElementById('phone').value = "+263 7X XXX XXX";
+      document.getElementById('email').value = "parent@example.com";
+      document.getElementById('grade').value = "Form 1";
+      document.getElementById('message').value = "Application for 2026 intake";
+    });
+
+    applyForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const studentName = document.getElementById('studentName').value;
+      const parentName = document.getElementById('parentName').value;
+      const phone = document.getElementById('phone').value;
+      const email = document.getElementById('email').value;
+      const grade = document.getElementById('grade').value;
+      const message = document.getElementById('message').value;
+
+      // Basic validation (browser also handles required fields)
+      if(!studentName || !parentName || !phone || !email || !grade || !message){
+        showModal("Please complete all required fields before submitting.");
+        return;
+      }
+
+      const subject = `Application: ${studentName} — ${grade}`;
+      const body =
+`Hello Mediate College Admissions,
+
+I would like to submit an application with the following details:
+
+Student Name: ${studentName}
+Parent/Guardian Name: ${parentName}
+Phone Number: ${phone}
+Email Address: ${email}
+Grade Applying For: ${grade}
+Message: ${message}
+
+Thank you.
+`;
+
+      // Show confirmation then open the email client
+      showModal(`This will open your email client to send your application to ${TO_EMAIL}.`);
+
+      modalOk.onclick = () => {
+        hideModal();
+        const mailto = `mailto:${TO_EMAIL}?subject=${escapeForMailto(subject)}&body=${escapeForMailto(body)}`;
+        window.location.href = mailto;
+
+        // Optional: reset form after initiating mailto
+        // applyForm.reset();
+      };
+    });
+  </script>
+</body>
+</html>

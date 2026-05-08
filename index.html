@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mediate College</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f7f4f1;
+      color: #3b1f16;
+      line-height: 1.6;
+    }
+
+    header {
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo img {
+      width: 70px;
+    }
+
+    .logo-text h1 {
+      color: #8b0000;
+      font-size: 28px;
+    }
+
+    .logo-text p {
+      color: #6b4c3b;
+      font-style: italic;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #3b1f16;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #8b0000;
+    }
+
+    .hero {
+      height: 90vh;
+      background:
+        linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+        url('images/mediate (25).jpeg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero-content h2 {
+      font-size: 65px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content span {
+      color: #ffd54f;
+    }
+
+    .hero-content p {
+      font-size: 22px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 35px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #8b0000;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #6e0000;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #8b0000;
+    }
+
+    .btn-secondary:hover {
+      background: #eee;
+    }
+
+    section {
+      padding: 80px 60px;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .section-title {
+      font-size: 42px;
+      color: #8b0000;
+      margin-bottom: 20px;
+    }
+
+    .features {
+      background: #8b0000;
+      color: white;
+      text-align: center;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .quick-links {
+      text-align: center;
+    }
+
+    .links-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .link-box {
+      background: white;
+      padding: 35px;
+      border-radius: 18px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .link-box:hover {
+      background: #8b0000;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .cta {
+      background: #3b1f16;
+      color: white;
+      text-align: center;
+    }
+
+    footer {
+      background: black;
+      color: #bbb;
+      padding: 50px 60px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    footer h3 {
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer li {
+      margin-bottom: 10px;
+    }
+
+    footer a {
+      text-decoration: none;
+      color: #bbb;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 40px;
+      border-top: 1px solid #333;
+      padding-top: 20px;
+      color: #777;
+    }
+
+    @media(max-width: 900px) {
+      header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero-content h2 {
+        font-size: 42px;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 60px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="images/logo.png" alt="Mediate College Logo">
+      <div class="logo-text">
+        <h1>Mediate College</h1>
+        <p>Dedicated to Excellence</p>
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#">Admissions</a></li>
+        <li><a href="#">Academics</a></li>
+        <li><a href="#">Student Life</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">News</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Welcome to <span>Mediate College</span></h2>
+      <p>Empowering learners through discipline, innovation and academic excellence.</p>
+
+      <a href="apply.html" class="btn btn-primary">Apply Now</a>
+      <a href="#" class="btn btn-secondary">Explore Programs</a>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div>
+      <h2 class="section-title">About Mediate College</h2>
+      <p>
+        Mediate College is committed to nurturing confident, disciplined and academically excellent students. Our school promotes leadership, teamwork, innovation and personal growth.
+      </p>
+
+      <br>
+
+      <p>
+        Guided by our motto <strong>“Dedicated to Excellence”</strong>, we strive to prepare learners for success in school and beyond.
+      </p>
+    </div>
+
+    <div>
+      <img src="images/mediate (25).jpeg" alt="Students">
+    </div>
+  </section>
+
+  <section class="features">
+    <h2 class="section-title" style="color:white;">Why Choose Us?</h2>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Academic Excellence</h3>
+        <p>Providing quality education that prepares learners for a successful future.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Modern Learning</h3>
+        <p>Creating innovative and engaging learning experiences for every student.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Student Development</h3>
+        <p>Encouraging leadership, discipline, creativity and confidence.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="quick-links">
+    <h2 class="section-title">Quick Links</h2>
+
+    <div class="links-grid">
+      <div class="link-box">Admissions</div>
+      <div class="link-box">School Calendar</div>
+      <div class="link-box">Student Portal</div>
+      <div class="link-box">Downloads</div>
+      <div class="link-box">News & Updates</div>
+      <div class="link-box">Contact Us</div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2 class="section-title" style="color:white;">Join the Mediate College Family</h2>
+
+    <p style="max-width:700px; margin:20px auto; font-size:20px;">
+      We are shaping future leaders through quality education, discipline and excellence.
+    </p>
+
+    <a href="#" class="btn btn-primary">Enroll Today</a>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h3>Mediate College</h3>
+        <p>Dedicated to Excellence</p>
+      </div>
+
+      <div>
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Admissions</a></li>
+          <li><a href="#">Academics</a></li>
+          <li><a href="#">Gallery</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Contact</h3>
+        <p>Email: info@mediatecollege.com</p>
+        <p>Phone: +263 XX XXX XXXX</p>
+        <p>Harare, Zimbabwe</p>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © 2026 Mediate College | Dedicated to Excellence
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('a[href="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        alert('This page will be added soon!');
+      });
+    });
+  </script>
+
+</body>
+</html>
