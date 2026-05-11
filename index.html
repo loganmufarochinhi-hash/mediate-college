@@ -19,6 +19,10 @@
       line-height: 1.6;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     header {
       background: white;
       display: flex;
@@ -55,6 +59,7 @@
       display: flex;
       gap: 25px;
       list-style: none;
+      flex-wrap: wrap;
     }
 
     nav a {
@@ -246,7 +251,7 @@
       color: #777;
     }
 
-    /* ===== ADDED STYLES (for your requested additions only) ===== */
+    /* ===== ADDED STYLES ===== */
 
     .gallery-strip {
       background: white;
@@ -367,7 +372,6 @@
       }
 
       nav ul {
-        flex-wrap: wrap;
         justify-content: center;
       }
 
@@ -410,19 +414,19 @@
 
     <nav>
       <ul>
-        <li><a href="#">Home</a></li>
+        <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#">Admissions</a></li>
-        <li><a href="#">Academics</a></li>
-        <li><a href="#">Student Life</a></li>
-        <li><a href="#">Gallery</a></li>
-        <li><a href="#">News</a></li>
-        <li><a href="#">Contact</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+        <li><a href="#academics">Academics</a></li>
+        <li><a href="#student-life">Student Life</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <section class="hero">
+  <section class="hero" id="home">
     <div class="hero-content">
       <h2>Welcome to <span>Mediate College</span></h2>
       <p>Empowering learners through discipline, innovation and academic excellence.</p>
@@ -472,7 +476,23 @@
     </div>
   </section>
 
-  <!-- ===== ADDED: Attractive pictures section ===== -->
+  <!-- Admissions Placeholder -->
+  <section id="admissions" style="background:#fdf7f4;">
+    <h2 class="section-title">Admissions</h2>
+    <p style="max-width:850px; font-size:18px; font-weight:bold;">
+      Admission details will be added soon.
+    </p>
+  </section>
+
+  <!-- Student Life Placeholder -->
+  <section id="student-life" style="background:white;">
+    <h2 class="section-title">Student Life</h2>
+    <p style="max-width:850px; font-size:18px; font-weight:bold;">
+      Student life information will be added soon.
+    </p>
+  </section>
+
+  <!-- ===== Gallery ===== -->
   <section class="gallery-strip" id="gallery">
     <h2 class="section-title">Gallery Highlights</h2>
     <p style="max-width: 800px; margin: 0 auto; text-align: center; font-size: 18px; color:#3b1f16;">
@@ -501,9 +521,6 @@
       </div>
 
       <div class="gallery-item">
-        <!-- your filename was "mediate (34)jpeg" (no space). using exactly that style could break the file if it has a space -->
-        <!-- safest assumption: you meant "mediate (34).jpeg" but you told us "mediate (34)jpeg".
-             If your real file is actually named with a space like the others, rename the file or update this src. -->
         <img src="images/mediate (34).jpeg" alt="Mediate College events">
         <div class="gallery-badge">Events & Moments</div>
       </div>
@@ -515,30 +532,37 @@
     </div>
   </section>
 
-  <!-- ===== ADDED: Subjects we offer (sporting activities) ===== -->
-  <section class="subjects-wrap" id="subjects">
-    <h2 class="section-title">Sports We Offer</h2>
+  <!-- ===== Subjects Offered (Academics) ===== -->
+  <section class="subjects-wrap" id="academics">
+    <h2 class="section-title">Subjects Offered</h2>
     <p style="text-align:center; font-size:18px; max-width:850px; margin: 0 auto; color:#3b1f16; font-weight:bold;">
-      Here are some sporting activities:
+      Explore our wide range of academic subjects:
     </p>
 
     <div class="subjects-grid">
-      <div class="subject-pill">Football / Soccer</div>
-      <div class="subject-pill">Basketball</div>
-      <div class="subject-pill">Volleyball</div>
-      <div class="subject-pill">Athletics / Track and Field</div>
-      <div class="subject-pill">Netball</div>
-      <div class="subject-pill">Table Tennis</div>
-      <div class="subject-pill">Hockey</div>
-      <div class="subject-pill">Gymnastics</div>
-      <div class="subject-pill">Baseball</div>
-      <div class="subject-pill">Handball</div>
-      <div class="subject-pill">Swimming</div>
-      <div class="subject-pill">Tennis</div>
-      <div class="subject-pill">Chess</div>
-      <div class="subject-pill">Darts</div>
-      <div class="subject-pill">Drama</div>
+      <div class="subject-pill">English Language</div>
+      <div class="subject-pill">Shona Language</div>
+      <div class="subject-pill">French</div>
+      <div class="subject-pill">Biology</div>
+      <div class="subject-pill">Computer scince</div>
+      <div class="subject-pill">Maths</div>
+      <div class="subject-pill">Chemistry</div>
+      <div class="subject-pill">Combined Science</div>
+      <div class="subject-pill">Accounting</div>
+      <div class="subject-pill">B.E.S</div>
+      <div class="subject-pill">Economics</div>
+      <div class="subject-pill">Geopgraphy</div>
+      <div class="subject-pill">FRS</div>
+      <div class="subject-pill">History</div>
     </div>
+  </section>
+
+  <!-- News Placeholder -->
+  <section id="news" style="padding: 80px 60px;">
+    <h2 class="section-title">News & Updates</h2>
+    <p style="max-width:850px; font-size:18px; font-weight:bold;">
+      News updates will be added soon.
+    </p>
   </section>
 
   <section class="quick-links">
@@ -554,7 +578,7 @@
     </div>
   </section>
 
-  <!-- ===== ADDED: Contacts + Map ===== -->
+  <!-- ===== Contact ===== -->
   <section class="contact-area" id="contact">
     <h2 class="section-title">Contact Us</h2>
     <p style="max-width: 850px; margin: 0 auto; text-align:center; font-size:18px;">
@@ -577,7 +601,6 @@
         </div>
       </div>
 
-      <!-- Map Embed -->
       <iframe
         class="map-frame"
         loading="lazy"
@@ -607,20 +630,19 @@
       <div>
         <h3>Navigation</h3>
         <ul>
-          <li><a href="#">Home</a></li>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Admissions</a></li>
-          <li><a href="#">Academics</a></li>
-          <li><a href="#">Gallery</a></li>
-          <li><a href="#">Contact</a></li>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#academics">Academics</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
 
       <div>
         <h3>Contact</h3>
         <p>Email: info@mediatecollege.com</p>
-        <p>Phone: +263 7 14492091
-                  / +263 7 81146926</p>
+        <p>Phone: +263 7 14492091 / +263 7 81146926</p>
         <p>Stand No. 697 Budiriro 1.Harare, Zimbabwe</p>
       </div>
     </div>
@@ -630,14 +652,6 @@
     </div>
   </footer>
 
-  <script>
-    document.querySelectorAll('a[href="#"]').forEach(link => {
-      link.addEventListener('click', function(e) {
-        e.preventDefault();
-        alert('This page will be added soon!');
-      });
-    });
-  </script>
-
+  <!-- Removed the old script that blocked # links -->
 </body>
 </html>
