@@ -246,6 +246,119 @@
       color: #777;
     }
 
+    /* ===== ADDED STYLES (for your requested additions only) ===== */
+
+    .gallery-strip {
+      background: white;
+    }
+
+    .gallery-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      align-items: stretch;
+    }
+
+    .gallery-item {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      position: relative;
+      background: #fff;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-badge {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      background: rgba(139, 0, 0, 0.92);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-weight: bold;
+      font-size: 14px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    }
+
+    .subjects-wrap {
+      background: #fdf7f4;
+    }
+
+    .subjects-grid {
+      margin-top: 35px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .subject-pill {
+      background: white;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+      border: 1px solid rgba(139, 0, 0, 0.12);
+      font-weight: bold;
+      color: #3b1f16;
+    }
+
+    .contact-area {
+      background: white;
+    }
+
+    .contact-grid {
+      margin-top: 35px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .contact-card {
+      background: #f7f4f1;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border: 1px solid rgba(139, 0, 0, 0.12);
+    }
+
+    .contact-card h3 {
+      color: #8b0000;
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .contact-card p {
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .contact-meta {
+      font-weight: normal;
+      color: #3b1f16;
+      margin-top: 10px;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 420px;
+      border: 0;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
     @media(max-width: 900px) {
       header {
         flex-direction: column;
@@ -268,6 +381,18 @@
 
       section {
         padding: 60px 20px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item img {
+        height: 240px;
+      }
+
+      .map-frame {
+        height: 320px;
       }
     }
   </style>
@@ -347,6 +472,75 @@
     </div>
   </section>
 
+  <!-- ===== ADDED: Attractive pictures section ===== -->
+  <section class="gallery-strip" id="gallery">
+    <h2 class="section-title">Gallery Highlights</h2>
+    <p style="max-width: 800px; margin: 0 auto; text-align: center; font-size: 18px; color:#3b1f16;">
+      Discover moments from Mediate College—students, learning, and teamwork.
+    </p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="images/mediate (1).jpeg" alt="Mediate College student life">
+        <div class="gallery-badge">Student Life</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/mediate (37).jpeg" alt="Mediate College campus activities">
+        <div class="gallery-badge">Campus Activities</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/mediate (42).jpeg" alt="Mediate College sports and teamwork">
+        <div class="gallery-badge">Sports & Teamwork</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/mediate (31).jpeg" alt="Mediate College learning environment">
+        <div class="gallery-badge">Learning Environment</div>
+      </div>
+
+      <div class="gallery-item">
+        <!-- your filename was "mediate (34)jpeg" (no space). using exactly that style could break the file if it has a space -->
+        <!-- safest assumption: you meant "mediate (34).jpeg" but you told us "mediate (34)jpeg".
+             If your real file is actually named with a space like the others, rename the file or update this src. -->
+        <img src="images/mediate (34).jpeg" alt="Mediate College events">
+        <div class="gallery-badge">Events & Moments</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="images/mediate (32).jpeg" alt="Mediate College excellence">
+        <div class="gallery-badge">Excellence</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ADDED: Subjects we offer (sporting activities) ===== -->
+  <section class="subjects-wrap" id="subjects">
+    <h2 class="section-title">Sports We Offer</h2>
+    <p style="text-align:center; font-size:18px; max-width:850px; margin: 0 auto; color:#3b1f16; font-weight:bold;">
+      Here are some sporting activities:
+    </p>
+
+    <div class="subjects-grid">
+      <div class="subject-pill">Football / Soccer</div>
+      <div class="subject-pill">Basketball</div>
+      <div class="subject-pill">Volleyball</div>
+      <div class="subject-pill">Athletics / Track and Field</div>
+      <div class="subject-pill">Netball</div>
+      <div class="subject-pill">Table Tennis</div>
+      <div class="subject-pill">Hockey</div>
+      <div class="subject-pill">Gymnastics</div>
+      <div class="subject-pill">Baseball</div>
+      <div class="subject-pill">Handball</div>
+      <div class="subject-pill">Swimming</div>
+      <div class="subject-pill">Tennis</div>
+      <div class="subject-pill">Chess</div>
+      <div class="subject-pill">Darts</div>
+      <div class="subject-pill">Drama</div>
+    </div>
+  </section>
+
   <section class="quick-links">
     <h2 class="section-title">Quick Links</h2>
 
@@ -357,6 +551,39 @@
       <div class="link-box">Downloads</div>
       <div class="link-box">News & Updates</div>
       <div class="link-box">Contact Us</div>
+    </div>
+  </section>
+
+  <!-- ===== ADDED: Contacts + Map ===== -->
+  <section class="contact-area" id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <p style="max-width: 850px; margin: 0 auto; text-align:center; font-size:18px;">
+      Reach out to Mediate College or visit us at our location.
+    </p>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Our Details</h3>
+        <p>Phone: +263 7 14492091</p>
+        <p>Phone: +263 7 81146926</p>
+
+        <div class="contact-meta">
+          <p style="margin-top: 16px; font-size: 16px; font-weight:bold;">
+            Address:
+          </p>
+          <p style="margin-top: 6px; font-weight: normal;">
+            Stand No. 697 Budiriro 1, Harare, Zimbabwe
+          </p>
+        </div>
+      </div>
+
+      <!-- Map Embed -->
+      <iframe
+        class="map-frame"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Stand%20No.%20697%20Budiriro%201%2C%20Harare%2C%20Zimbabwe&output=embed">
+      </iframe>
     </div>
   </section>
 
@@ -392,8 +619,9 @@
       <div>
         <h3>Contact</h3>
         <p>Email: info@mediatecollege.com</p>
-        <p>Phone: +263 XX XXX XXXX</p>
-        <p>Harare, Zimbabwe</p>
+        <p>Phone: +263 7 14492091
+                  / +263 7 81146926</p>
+        <p>Stand No. 697 Budiriro 1.Harare, Zimbabwe</p>
       </div>
     </div>
 
